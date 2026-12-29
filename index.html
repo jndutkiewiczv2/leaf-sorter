@@ -1,0 +1,168 @@
+<!doctype html><html lang="pl" class="dark"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEAF Sorter • Teraz taniej</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#17283c;font:14px Arial,sans-serif}main,nav{max-width:1180px;margin:auto;padding:0 28px}header,.card,dialog{background:white;border:1px solid #dfe5ea}nav,.line,button,.mark,.pill,.brand,.drop{display:flex;align-items:center;gap:10px}nav,.line{justify-content:space-between;flex-wrap:wrap}nav{height:74px}.brand{font-size:21px;letter-spacing:-.7px;font-weight:bold}.mark{background:#08775f;color:white;width:37px;height:37px;justify-content:center;border-radius:11px}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mark svg{width:25px;height:25px}.pill{font-size:12px;color:#08765d;background:#e6f7ef;border-radius:30px;padding:8px 13px;font-weight:bold}.pill:before{content:'';background:#12a475;width:7px;height:7px;border-radius:50%}button,input,select{font:inherit;color:inherit;padding:11px 15px;border:1px solid #d8dfe5;background:white;border-radius:9px;max-width:100%}button{cursor:pointer;font-weight:600;justify-content:center}button:hover{background:#eef4f4}button:disabled{opacity:.5;cursor:default}.primary{background:#08775f;border-color:#08775f;color:white}.primary:hover{background:#045e4c}h1{font-size:32px;letter-spacing:-1.1px;margin:36px 0 8px}p,small,footer{color:#637386;line-height:1.5;margin:0}h2{font-size:19px;margin:0;letter-spacing:-.4px}.card{border-radius:16px;margin:23px 0;overflow:hidden;box-shadow:0 3px 8px #13263704}.drop{padding:28px;justify-content:center;flex-direction:column;border:1.5px dashed #85b8a9;background:radial-gradient(#16876913 1px,transparent 1px) 0 0/14px 14px,#f5fcf9;cursor:pointer;text-align:center}.drop:hover,.over{background:#e2f6ef}.art{width:94px;height:72px;margin-bottom:3px}.drop b{font-size:18px}.drop button{margin-top:5px}.pad{padding:21px 24px}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.scroll{overflow:auto;max-height:62vh}table{border-collapse:separate;border-spacing:0;width:100%;text-align:left}th,td{border-top:1px solid #e8ecf0;padding:14px 17px}th{position:sticky;top:0;background:#f7f9fb;color:#657386;font-size:11px;text-transform:uppercase;letter-spacing:.65px}td:first-child{color:#788698;width:55px;text-align:center}td:nth-child(2){font-weight:600;min-width:215px}td:nth-child(3){font:13px monospace}tr:hover{background:#fafcfc}.tag{display:inline-flex;font-size:12px;border:0;padding:7px 10px;background:#e6f6ed;color:#157450;max-width:290px;text-align:left}.t1{background:#eaf1ff;color:#325da5}.t2{background:#f4edff;color:#794fa4}.t3{background:#fff2df;color:#945b14}.warn{color:#a95906;background:#fff3df}.sub{display:block;font-size:11px;margin-top:5px;color:#77859a}.tools{padding:0 24px 17px}.tools input{flex:1;min-width:165px}.tools select{max-width:230px}footer{display:flex;justify-content:center;gap:7px;font-size:13px;margin:25px 0 40px}dialog{border-radius:16px;width:540px;padding:23px;color:inherit}dialog::backdrop{background:#0b1c335c}dialog input{width:100%;margin:16px 0}#list{max-height:45vh;overflow:auto}#list button{border:0;text-align:left;justify-content:start;width:100%}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17283c;color:white;border-radius:12px;padding:15px;z-index:5}#msg:empty,[hidden]{display:none!important}.compact{flex-direction:row;justify-content:space-between;flex-wrap:wrap;padding:16px 22px}.compact .art{height:42px;width:54px}.compact b{font-size:15px;overflow-wrap:anywhere}.compact p{display:none}.compact button{margin:0}.plain{border:none;background:none;color:#08775f;padding:6px}#status{margin-top:6px;font-size:13px}#planinfo{overflow-wrap:anywhere}textarea{width:100%;height:220px}
+@media(max-width:680px){nav,main{padding:0 13px}.pill{display:none}h1{font-size:26px;margin-top:25px}.pad,.drop{padding:17px}.tools{padding:0 15px 14px}.actions button{font-size:13px;padding:10px}.compact .art{display:none}.card{margin:17px 0}td,th{padding:12px 9px}.pad{gap:16px}.brand{font-size:18px}}
+.move{display:flex;align-items:center;gap:4px;justify-content:center}.move button{padding:4px;min-width:27px;height:29px;font-size:15px}.move .pos{min-width:32px;font-size:13px;border-color:transparent;background:transparent;color:inherit;font-variant-numeric:tabular-nums}.grip{cursor:grab;color:#8596aa;font-size:20px;letter-spacing:-3px;padding:4px 10px 4px 2px;user-select:none}.grip:active{cursor:grabbing}.lift{opacity:.42}.target td{box-shadow:inset 0 3px #23cba2}.below td{box-shadow:inset 0 -3px #23cba2}tr.active td{background:#18bd9317}.reorder{padding:0 24px 14px;font-size:13px}.reorder button{font-size:13px}#theme{padding:9px;width:40px;height:40px;font-size:22px}#place form{margin-top:20px}#place p{margin:12px 0}#place input{margin-top:7px}td:first-child{width:144px}.move button:hover{border-color:#28ba97}.scroll{overflow-anchor:none}
+html.dark{color-scheme:dark}.dark body{background:#0e141d;color:#eef3fa}.dark :is(header,.card,dialog){background:#171f2b;border-color:#2a3645}.dark header{background:#131b26}.dark :is(p,small,footer,.sub,td:first-child){color:#a1b0c4}.dark :is(input,select,button){background-color:#202b39;border-color:#354356;color:#e3eaf3}.dark button:hover{background:#2c3b4e}.dark :is(.primary,.mark){background:#46dcaf;border-color:#46dcaf;color:#062e26}.dark .primary:hover{background:#77ebc9}.dark .plain{background:transparent;color:#61dfbd}.dark .drop{border-color:#3a856f;background:radial-gradient(#4de3bd1a 1px,transparent 1px) 0 0/14px 14px,#112823}.dark .drop:hover,.dark .over{background:#173932}.dark :is(th,td){border-color:#293644}.dark th{background:#1d2836;color:#adbbce}.dark tr:hover{background:#1d2938}.dark .pill,.dark .tag{background:#153931;color:#72e3bf}.dark .t1{background:#1a3352;color:#96c6ff}.dark .t2{background:#352c4c;color:#cfb4ff}.dark .t3,.dark .warn{background:#42331f;color:#ffd18b}.dark .pos{background:transparent;border-color:transparent;color:#aabed2}.dark #msg{background:#d6faef;color:#14332b}.dark dialog::backdrop{background:#050910bb}.dark input::placeholder{color:#93a5ba}
+@media(max-width:680px){.grip{display:none}.reorder{padding:0 16px 12px}.move{gap:2px}.move button{height:36px;min-width:30px}.brand{gap:5px;font-size:16px}nav .actions{gap:5px}#plan{padding:10px 7px}#plan svg{display:none}#theme{width:34px}.move .pos{padding:1px;min-width:22px}td:nth-child(2){min-width:175px}}
+</style>
+<header><nav><div class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path d="M3 5h12M3 11h8M3 17h4M17 9v11m-4-4 4 4 4-4"/></svg></span>LEAF Sorter</div><div class="actions"><span class="pill" id="badge"></span><button id="theme">☼</button><button id="plan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M3 15h18"/></svg>Plan kategorii</button></div></nav></header>
+<main><h1>Sortowanie produktów</h1><p>Wgraj tabelę „Teraz taniej”, sprawdź kolejność według planu LEAF i pobierz gotowy Excel.</p>
+<section class="card pad line" id="setup"><div><h2>Wczytaj profil LEAF</h2><p>Wybierz plik plan_LEAF.json z folderu LOKALNIE. Profil pozostanie w tej przeglądarce.</p></div><button id="importBtn" class="primary">Wybierz profil</button></section><input type="file" hidden id="profile" accept=".json"><input hidden id="file" type=file accept=".xlsx"><input hidden id="newplan" type=file accept=".xlsx">
+<div id="drop" hidden class="card drop"><svg class="art" viewBox="0 0 104 80"><g stroke="#92b9ac" fill="#e1f3eb" transform="rotate(-13 50 42)"><rect x="23" y="10" width="47" height="60" rx="6"/></g><g stroke="#147d66" fill="white"><path d="M39 5h25l14 14v45q0 6-6 6H39q-6 0-6-6V11q0-6 6-6Z"/><path fill="#bcead9" d="M64 5v14h14"/><path d="M43 29h25v23H43zM43 37h25M43 45h25M52 29v23"/></g><circle cx="77" cy="58" r="16" fill="#08775f" stroke="white"/><path stroke="white" stroke-width="2.6" d="M77 66V50m-6 6 6-6 6 6"/></svg><b id="filename">Przeciągnij tutaj plik Excel</b><p>Format .xlsx z kolumnami Nazwa i Kod EAN</p><button class="primary" id="pick">Wybierz plik</button></div>
+<section class="card"><div class="line pad"><div><h2>Podgląd kolejności</h2><p id="status">Przykładowe dane • 6 produktów</p></div><div class="actions"><button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>Kopiuj EAN-y</button><button id="save" class="primary" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Pobierz Excel</button></div></div>
+<div class="tools actions" hidden id="tools"><select id="sheet" aria-label="Arkusz"></select><input id="query" type=search placeholder="Szukaj produktu lub EAN"><select id="filter"><option value="">Wszystkie produkty</option><option value="check">Do sprawdzenia</option><option value="none">Bez kategorii</option></select><button id="reset" class="plain">Wyczyść</button></div>
+<div class="line reorder"><p>Przeciągnij wiersz za uchwyt ⠿, użyj strzałek lub kliknij numer pozycji.</p><div class="actions"><button id="undo" disabled>↶ Cofnij</button><button id="auto" disabled>Przywróć układ LEAF</button></div></div><div class="scroll"><table><thead><tr><th>Pozycja</th><th>Produkt</th><th>Kod EAN</th><th>Kategoria LEAF</th><th>Cena promo</th></tr></thead><tbody id="rows"></tbody></table></div><p class="pad" id="note" hidden></p></section>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pliki są przetwarzane lokalnie w Twojej przeglądarce.</footer></main>
+<dialog id="place"><h2>Przenieś produkt</h2><p id="placeName"></p><form id="positionForm"><label for="num" id="range"></label><input id="num" type="number" min="1" step="1" required><div class="actions"><button class="primary">Przenieś</button><button type="button" id="cancelMove">Anuluj</button></div></form></dialog><dialog id="modal"><div class="line"><h2 id="title"></h2><button class="plain" id="closeBtn">Zamknij ×</button></div><p id="planinfo"></p><input id="search" placeholder="Szukaj kategorii po nazwie lub ID"><div id="list"></div></dialog><div id="msg" role="status"></div>
+<script>
+let base=[],known={};const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder(),norm=x=>String(x??'').toLowerCase().replaceAll('ł','l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),el=(tag,txt,c)=>{let a=document.createElement(tag);a.textContent=txt;if(c)a.className=c;return a}
+let timer;function say(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',5500)}
+const crcTable=Array.from({length:256},(_,c)=>{for(let i=8;i--;)c=c&1?0xedb88320^(c>>>1):c>>>1;return c})
+function zip(u){
+ const d=new DataView(u.buffer),r=i=>d.getUint16(i,true),l=i=>d.getUint32(i,true)
+ let end=u.length-22;while(end>0&&l(end)!=0x06054b50)end--
+ if(end<=0)throw Error('Wybierz poprawny plik XLSX bez hasła.')
+ let entries=new Map(),i=l(end+16)
+ for(let n=r(end+10);n--;){
+ if(l(i)!=0x02014b50)throw Error('Nieobsługiwany format ZIP.')
+ let h=l(i+42),start=h+30+r(h+26)+r(h+28),name=dec.decode(u.slice(i+46,i+46+r(i+28)))
+ entries.set(name,{bytes:u.subarray(start,start+l(i+20)),method:r(i+10),size:l(i+24),crc:l(i+16)})
+ i+=46+r(i+28)+r(i+30)+r(i+32)}
+ async function read(name){let a=entries.get(name);if(!a)return '';if(a.size>100000000)throw Error('Arkusz przekracza 100 MB po rozpakowaniu.')
+ return a.method?await new Response(new Blob([a.bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():dec.decode(a.bytes)}
+ function write(key,xml){
+ let parts=[],central=[],offset=0,total=0
+ for(let [name,a] of entries){
+ let {bytes,method,size,crc}=a
+ if(name===key){bytes=enc.encode(xml);size=bytes.length;method=0;crc=-1;for(let b of bytes)crc=(crc>>>8)^crcTable[(crc^b)&255];crc^=-1}
+ let f=enc.encode(name),b=new Uint8Array(30+f.length),v=new DataView(b.buffer),set=(i,x)=>v.setUint16(i,x,true),long=(i,x)=>v.setUint32(i,x,true)
+ long(0,0x04034b50);set(4,20);set(6,2048);set(8,method);set(12,33);long(14,crc);long(18,bytes.length);long(22,size);set(26,f.length);b.set(f,30)
+ let c=new Uint8Array(46+f.length);c.set([80,75,1,2,20,0]);c.set(b.slice(4,30),6);new DataView(c.buffer).setUint32(42,offset,true);c.set(f,46);parts.push(b,bytes);central.push(c);offset+=b.length+bytes.length;total+=c.length}
+ let e=new Uint8Array(22),v=new DataView(e.buffer);e.set([80,75,5,6]);for(let i of [8,10])v.setUint16(i,entries.size,true);v.setUint32(12,total,true);v.setUint32(16,offset,true)
+ return new Blob([...parts,...central,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+ return {read,write}}
+const all=(x,t)=>Array.from(x.getElementsByTagNameNS('*',t)),attr=(x,k)=>x.getAttribute(k),xml=s=>{let x=new DOMParser().parseFromString(s,'application/xml');if(all(x,'parsererror').length)throw Error('Nie można odczytać struktury XLSX.');return x},str=x=>all(x,'t').map(t=>t.textContent).join('')
+async function book(f){
+ if(!f||!f.name.toLowerCase().endsWith('.xlsx'))throw Error('Wybierz plik .xlsx.')
+ let z=zip(new Uint8Array(await f.arrayBuffer())),doc=async path=>xml(await z.read(path)),rels=all(await doc('xl/_rels/workbook.xml.rels'),'Relationship'),ss=await z.read('xl/sharedStrings.xml'),strings=ss?all(xml(ss),'si').map(str):[]
+ let tabs=all(await doc('xl/workbook.xml'),'sheet').map(t=>({name:attr(t,'name'),path:new URL(attr(rels.find(r=>attr(r,'Id')===t.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')),'Target'),'https://local/xl/').pathname.slice(1)})).filter(t=>t.path.includes('worksheets/'))
+ async function load(t){
+ let x=await doc(t.path),rows=all(x,'row').map(node=>{let values={};for(let c of all(node,'c')){let v=all(c,'v')[0]?.textContent??'',type=attr(c,'t');values[attr(c,'r').replace(/\d/g,'')]=String(type==='s'?strings[v]:type==='inlineStr'?str(c):v).trim()}
+ return {node,n:+attr(node,'r'),values}})
+ return {x,rows,path:t.path}}
+ return {name:f.name,z,tabs,load}}
+let dictionary,plan=base,source='Wczytaj profil z komputera',byID,byName,groups,items=[],wb,tab,manual={},edit=null
+try{manual=JSON.parse(localStorage.leafChoices||'{}')}catch{}
+function index(){dictionary=plan.map(c=>[c,norm(c[1]).split(' ').map(stem).filter(v=>v.length>=3&&!['dla','pozostal','inn'].includes(v))]);byID=new Map(plan.map(c=>[c[2],c]));byName=new Map(plan.map(c=>[norm(c[1]),c]));groups=[...new Set(plan.map(c=>c[3]))];$('badge').textContent=plan.length+' kategorii LEAF'}
+index()
+const orig=new Map(base.map(c=>[c[0],c[2]])),rules=Object.entries({3:'mandaryn',5:'pomarancz',6:'banan',8:'kokos|ananas|mango|awokado|kiwi gold|pitaja',10:'jablk',25:'cebul',27:'marchew',28:'pietrusz',32:'imbir',46:'kapusta',54:'filet z piersi kurczaka|kurczak',59:'kielbas',66:'schab.*bez kosci|boczek.*bez kosci',67:'schab|golonka|boczek',107:'donut|paczek',133:'napoj gaz.*cola|coca cola|pepsi',142:'napoj herbaciany|ice tea',145:'napoj niegaz|napoj aloes',149:'nektar ',151:'sok ',155:'woda niegaz',154:'woda gaz',201:'baton ',204:'bombonier',219:'zelki',224:'czekolada gorzka',225:'czekolada mleczna',232:'krem nutella',243:'andrut',247:'kawa miel',248:'kawa rozpusz',250:'kawa ziarn',252:'herbata czarna',265:'pasztet z drob',281:'owoce w syropie',284:'konfitura',315:'kisiel',325:'makaron ',334:'ocet ',341:'otreby',342:'platki ows',350:'ryz bial',364:'fasola ',413:'jogurt pit',425:'mleko (spozywcze|swieze)',426:'mleko uht',431:'napoj (roslinny|plant|owsian|sojow)',484:'lody na patyku',500:'chipsy',501:'chrupki',696:'przekaska dla kota',736:'recznik pap'}).map(([k,v])=>[+k,new RegExp('^('+v+')')])
+function stem(w){return w.length<5?w:w.replace(/(ami|ego|owe|owy|owa|ych|ki$|[ayieou])$/,'')}
+function classify(a){
+ let key=a.ean||norm(a.name),s=norm(a.name),cat=byID.get(manual[key]),how='Ręcznie'
+ if(!cat){cat=byID.get(a.id)||byName.get(norm(a.cat))||byID.get(a.cat);how='Z tabeli'}
+ if(!cat){cat=byID.get(orig.get(known[a.ean]));how='Według EAN'}
+ if(!cat){how='Do sprawdzenia';let rule=rules.find(([k,re])=>re.test(s));if(rule)cat=byID.get(orig.get(rule[0]))
+ if(!cat){let words=s.split(' ').map(stem),score=0;for(let [c,w] of dictionary){if(!w.length||!w.every(v=>words.includes(v)))continue;let n=w.length*10-words.indexOf(w[0]);if(n>score){score=n;cat=c}}}}
+ Object.assign(a,{key,c:cat,how:cat?how:'Bez kategorii'})}
+function column(row,pattern){return Object.keys(row.values).find(k=>pattern.test(norm(row.values[k])))}
+async function prepare(b,t){
+ let a=await b.load(t),h=a.rows.find(r=>column(r,/ean/)&&column(r,/^(nazwa|produkt|opis)/))
+ if(!h)throw Error('Brak kolumn Nazwa i Kod EAN. Wybierz inny arkusz.')
+ let name=column(h,/^(nazwa|produkt|opis)/),ean=column(h,/ean/),price=column(h,/promocyjna cena|cena promo|^cena$/),id=column(h,/^(id kategorii|leaf id|id leaf|kategoria id|id kategorii leaf)$/),cat=column(h,/^(kategoria|kategoria leaf|leaf|nazwa kategorii|kategoria koncowa)$/)
+ let data=a.rows.filter(r=>r.n>h.n&&(r.values[name]||r.values[ean])).map(r=>{let v=r.values;return {...r,name:v[name]||'',ean:(v[ean]||'').replace(/\.0+$/,''),price:v[price],id:v[id],cat:v[cat]}})
+ if(!data.length)throw Error('Ten arkusz nie zawiera produktów.')
+ if(data.some(r=>!r.name||!r.ean))throw Error('Brak nazwy lub EAN w wierszu '+data.find(r=>!r.name||!r.ean).n+'. Uzupełnij dane przed sortowaniem.')
+ let nums=new Set(data.map(r=>r.n))
+ if(all(a.x,'mergeCell').some(m=>attr(m,'ref').split(':').some(v=>nums.has(+v.replace(/\D/g,''))))||data.some(r=>all(r.node,'f').some(f=>attr(f,'t')==='array')))throw Error('Rozłącz scalone komórki lub formuły tablicowe w danych.')
+ a.slots=data.slice();a.shared=new Map()
+ for(let f of all(a.x,'f'))if(attr(f,'t')==='shared'&&f.textContent)a.shared.set(attr(f,'si'),[f.textContent,+attr(f.parentNode.parentNode,'r'),attr(f.parentNode,'r').replace(/\d/g,'')])
+ clearOrder();tab=a;items=data;wb=b;items.forEach(classify);$('query').value=$('filter').value='';$('filename').textContent=b.name;$('drop').classList.add('compact');$('pick').textContent='Zmień plik';$('tools').hidden=false;$('copy').disabled=$('save').disabled=false;$('note').hidden=false;$('note').textContent='Kliknij kategorię, aby ją poprawić. Produkty bez kategorii trafiają na koniec. Kopiowanie i eksport obejmują całą listę, niezależnie od filtrów.';draw()}
+let moved=false,undoStack=[],dragging=null,highlight=null
+function theme(dark){document.documentElement.classList.toggle('dark',dark);$('theme').textContent=dark?'☼':'☾';$('theme').title=dark?'Włącz jasny motyw':'Włącz ciemny motyw';$('theme').setAttribute('aria-label',$('theme').title)}
+let darkMode=true
+try{darkMode=localStorage.leafTheme!=='light'}catch{}
+theme(darkMode)
+$('theme').onclick=()=>{theme(darkMode=!darkMode);try{localStorage.leafTheme=darkMode?'dark':'light'}catch{}}
+function clearOrder(){moved=false;undoStack=[];highlight=null}
+function remember(){undoStack.push([items.slice(),moved,highlight]);if(undoStack.length>50)undoStack.shift()}
+function moveTo(a,n,follow=true){
+ let old=items.indexOf(a);if(old<0||!Number.isInteger(n)||n<0||n>=items.length||n===old)return
+ remember();items.splice(old,1);items.splice(n,0,a);moved=true;highlight=a;draw()
+ if(follow)document.querySelector('tr.active')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+$('undo').onclick=()=>{if(undoStack.length){[items,moved,highlight]=undoStack.pop();draw()}}
+$('auto').onclick=()=>{remember();moved=false;highlight=null;draw();say('Przywrócono kolejność według planu LEAF.')}
+function controls(a,i,tr){
+ let td=el('td'),box=el('div','','move'),grip=el('span','⠿','grip')
+ if(a===highlight)tr.className='active'
+ grip.draggable=true;grip.title='Przeciągnij produkt'
+ grip.ondragstart=e=>{dragging=a;e.dataTransfer.setData('text/plain',String(i+1));e.dataTransfer.effectAllowed='move';e.dataTransfer.setDragImage(tr,22,18);tr.classList.add('lift')}
+ grip.ondragend=()=>{dragging=null;tr.classList.remove('lift');document.querySelectorAll('.target,.below').forEach(t=>t.classList.remove('target','below'))}
+ tr.ondragover=e=>{if(!dragging||dragging===a)return;e.preventDefault();e.dataTransfer.dropEffect='move';tr.classList.add(items.indexOf(dragging)<i?'below':'target')
+ let sc=tr.closest('.scroll'),r=sc.getBoundingClientRect();if(e.clientY<r.top+65)sc.scrollTop-=14;else if(e.clientY>r.bottom-35)sc.scrollTop+=14}
+ tr.ondragleave=e=>{if(!tr.contains(e.relatedTarget))tr.classList.remove('below','target')}
+ tr.ondrop=e=>{if(!dragging)return;e.preventDefault();moveTo(dragging,i,false);dragging=null}
+ box.append(grip)
+ function btn(t,title,fn,disabled=false,cls=''){let b=el('button',t,cls);b.title=title;b.setAttribute('aria-label',title+' • '+a.name);b.disabled=disabled;b.onclick=fn;box.append(b)}
+ btn(i+1,'Przenieś na wybraną pozycję',()=>{$('placeName').textContent=a.name;$('num').max=items.length;$('num').value=i+1;$('range').textContent='Pozycja od 1 do '+items.length;$('place').showModal();$('num').focus();$('num').select();$('positionForm').onsubmit=e=>{e.preventDefault();$('place').close();moveTo(a,+$('num').value-1)}},false,'pos')
+ btn('↑','Przesuń w górę',()=>moveTo(a,i-1),i===0)
+ btn('↓','Przesuń w dół',()=>moveTo(a,i+1),i===items.length-1)
+ td.append(box);return td
+}
+$('cancelMove').onclick=()=>$('place').close()
+function draw(){
+ $('undo').disabled=!undoStack.length;$('auto').disabled=!moved
+ if(!moved)items.sort((a,b)=>(a.c?.[0]??Infinity)-(b.c?.[0]??Infinity)||a.n-b.n)
+ let q=norm($('query').value),mode=$('filter').value,tbody=$('rows');tbody.replaceChildren();let count=0,check=0,none=0
+ items.forEach((a,i)=>{let unsure=!a.c||a.how==='Do sprawdzenia';if(unsure)check++;if(!a.c)none++
+ if(mode==='check'&&!unsure||mode==='none'&&a.c||!norm([a.name,a.ean,a.c?.[1]].join(' ')).includes(q))return
+ count++;let tr=el('tr'),cell=el('td'),tag=el('button',a.c?a.c[1].toLowerCase().replace(/^./,x=>x.toUpperCase()):'Wybierz kategorię','tag '+(unsure?'warn':'t'+(groups.indexOf(a.c[3])%4)))
+ tag.onclick=()=>openList(a);cell.append(tag);if(!wb){tag.onclick=null;tag.style.cursor='default'}if(wb)cell.append(el('small',(a.c?'#'+a.c[0]+' · ':'')+a.how,'sub'))
+ tr.append(controls(a,i,tr),el('td',a.name),el('td',a.ean),cell,el('td',a.price&&isFinite(+a.price)?(+a.price).toFixed(2).replace('.',',')+' zł':a.price||'—'));tbody.append(tr)})
+ if(!wb)$('status').textContent='Przykładowe dane • 6 produktów'+(moved?' • Układ ręczny':'');if(!count){let td=el('td','Brak wyników');td.colSpan=5;tbody.append(el('tr'));tbody.lastChild.append(td)}
+ if(wb)$('status').textContent=(moved?'Układ ręczny • ':'')+'Widoczne: '+count+' z '+items.length+' • Do sprawdzenia: '+check+' • Bez kategorii: '+none}
+function openList(a){edit=a;$('title').textContent=a?'Zmień kategorię':'Plan kategorii LEAF';$('planinfo').textContent=a?a.name:source+' • '+plan.length+' pozycji';$('search').hidden=false;$('search').value='';showList();$('modal').showModal();$('search').focus()}
+function showList(){let l=$('list');l.replaceChildren()
+ if(!edit){let btn=el('button',base.length?'Zmień profil JSON':'Wybierz profil JSON','primary');btn.onclick=()=>$('profile').click();l.append(btn);if(!base.length)return;let b=el('button','Wczytaj nowy plan XLSX','primary');b.onclick=()=>$('newplan').click();l.append(b);if(plan!==base){let r=el('button','Przywróć plan z profilu');r.onclick=()=>changePlan(base,'Finalny plan kategorii LEAF PREPROD');l.append(r)}}
+ else if(manual[edit.key]){let b=el('button','Cofnij ręczne przypisanie','plain');b.onclick=()=>assign(null);l.append(b)}
+ let q=norm($('search').value);for(let c of plan){if(!norm(c.join(' ')).includes(q))continue;let b=el(edit?'button':'p',c[0]+'. '+c[1]+' · '+c[3]+' · ID '+c[2]);if(edit)b.onclick=()=>assign(c);else b.style.padding='8px';l.append(b)}
+ l.scrollTop=0}
+function assign(c){if(c)manual[edit.key]=c[2];else delete manual[edit.key];try{localStorage.leafChoices=JSON.stringify(manual)}catch{}items.forEach(classify);$('modal').close();draw();say(moved?'Zmieniono kategorię. Zachowano układ ręczny.':'Zaktualizowano kolejność dla tego EAN.')}
+function changePlan(p,n,profile=null){if(moved&&wb&&!confirm('Nowy plan zastąpi ręczną kolejność. Kontynuować?'))return;if(profile){base=p;known=profile.known;orig.clear();for(let c of p)orig.set(c[0],c[2]);$('setup').hidden=true;$('drop').hidden=false}
+clearOrder();plan=p;source=n;index();try{localStorage.setItem('leafSorterProfileV1',JSON.stringify({base,known,plan,source}))}catch{alert('Profil działa do zamknięcia strony. Przeglądarka zablokowała zapis.')}$('modal').close();if(wb){items.forEach(classify);draw()}say('Aktywny plan: '+p.length+' kategorii')}
+$('newplan').onchange=async e=>{try{let b=await book(e.target.files[0]),a=await b.load(b.tabs.find(t=>norm(t.name)==='plan leaf')||b.tabs[0]),h=a.rows.find(r=>column(r,/proponowana kolejnosc/)),cols=[/proponowana kolejnosc/,/^nazwa$/,/^id$/,/^grupa$/].map(re=>column(h,re)),p=a.rows.filter(r=>r.n>h.n&&r.values[cols[0]]).map(r=>cols.map((k,i)=>i?r.values[k]:+r.values[k])).sort((a,b)=>a[0]-b[0]);if(!p.length||p.some(r=>!r[0]||!r[1]||!r[2])||[0,2].some(i=>new Set(p.map(c=>c[i])).size!==p.length))throw Error();changePlan(p,b.name)}catch{alert('Sprawdź kolumny Nazwa, ID, Grupa i Proponowana kolejność oraz unikalność pozycji i ID.')}e.target.value=''}
+function shift(s,delta){return s.split(/("(?:[^"]|"")*")/g).map((part,i)=>i%2?part:part.replace(/(^|[^\w.$])(\$?[A-Z]{1,3})(\d+)(?![\w(!])/g,(m,b,c,n)=>b+c+(+n+delta))).join('')}
+function exportFile(){
+ let root=tab.x.cloneNode(true),map=new Map(all(root,'row').map(r=>[+attr(r,'r'),r]))
+ items.forEach((a,i)=>{let n=tab.slots[i].n,r=a.node.cloneNode(true);r.setAttribute('r',n)
+ for(let c of all(r,'c')){let col=attr(c,'r').replace(/\d/g,'');c.setAttribute('r',col+n)
+ for(let f of all(c,'f')){let s=f.textContent,from=a.n;if(attr(f,'t')==='shared'){let info=tab.shared.get(attr(f,'si'));if(!info||info[2]!==col)throw Error('Nieobsługiwana formuła współdzielona w kilku kolumnach.');[s,from]=info;for(let k of ['t','si','ref'])f.removeAttribute(k)}
+ f.textContent=shift(s,n-from)}}
+ map.get(n).replaceWith(r)})
+ return wb.z.write(tab.path,new XMLSerializer().serializeToString(root))}
+$('save').onclick=()=>{try{let url=URL.createObjectURL(exportFile()),link=el('a');link.download=wb.name.slice(0,-5)+'_LEAF.xlsx';link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){say(e.message)}}
+$('copy').onclick=async()=>{let text=items.map(a=>a.ean).join('\n')
+ try{await navigator.clipboard.writeText(text)}catch{let t=el('textarea');t.value=text;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok){$('title').textContent='Skopiuj EAN-y';$('planinfo').textContent='Użyj Ctrl+C lub ⌘C';$('search').hidden=true;$('list').replaceChildren(t);$('modal').showModal();t.select();return}}
+ say('Skopiowano '+items.length+' kodów EAN w kolejności z tabeli.')}
+let current=0,busy=false
+async function start(f,b=undefined,i=0){if(busy)return;busy=true;$('pick').textContent='Wczytywanie…'
+ try{if(wb&&moved&&!confirm('Zmiana pliku lub arkusza usunie ręczną kolejność. Kontynuować?')){$('sheet').value=current;return}if(!b){b=await book(f);i=Math.max(0,b.tabs.findIndex(t=>norm(t.name)==='promocje dnia'))}
+ await prepare(b,b.tabs[i]);current=i;$('sheet').replaceChildren(...b.tabs.map((t,j)=>new Option(t.name,j)));$('sheet').value=i;say('Ułożono produkty: '+items.length)}
+ catch(e){$('sheet').value=current;say(e.message||'Nie udało się odczytać pliku.')}
+ finally{busy=false;$('pick').textContent=wb?'Zmień plik':'Wybierz plik'}}
+$('sheet').onchange=e=>start(null,wb,+e.target.value)
+$('file').onchange=e=>{if(e.target.files.length)start(e.target.files[0]);e.target.value=''}
+$('drop').onclick=()=>$('file').click()
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
+$('drop').ondragleave=()=>$('drop').classList.remove('over')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');start(e.dataTransfer.files[0])}
+$('query').oninput=$('filter').onchange=draw
+$('plan').onclick=()=>openList(null);$('closeBtn').onclick=()=>$('modal').close();$('search').oninput=showList
+function demo(){wb=tab=null;items=[[3,'Mandarynki, 1 kg','4.99'],[5,'Pomarańcze, 1 kg','5.49'],[25,'Cebula czerwona, 1 kg','2.99'],[54,'Filet z piersi kurczaka, 1 kg','17.99'],[247,'Kawa mielona, 500 g','22.99'],[426,'Mleko UHT 3,2%, 1 l','2.79']].map(([k,name,price],i)=>({name,price,c:[k,(['Mandarynki','Pomarańcze','Cebula','Kurczak','Kawa mielona','Mleko UHT'])[i],String(i),'Demo'],ean:'200000000000'+i,n:i}));draw();for(let b of $('rows').querySelectorAll('button')){b.onclick=null;b.style.cursor='default'}}
+$('reset').onclick=()=>location.reload();demo()
+$('profile').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;let profile=JSON.parse(await file.text());if(!Array.isArray(profile.plan)||!profile.plan.length||!profile.plan.every(c=>Array.isArray(c)&&Number.isInteger(c[0])&&typeof c[1]==='string'&&typeof c[2]==='string')||!profile.known||typeof profile.known!=='object')throw Error();changePlan(profile.plan,file.name,profile)}catch{alert('Wybierz plik plan_LEAF.json z paczki.')}finally{e.target.value=''}}
+$('importBtn').onclick=()=>$('profile').click()
+$('badge').textContent='Brak profilu'
+try{let cache=JSON.parse(localStorage.getItem('leafSorterProfileV1'));if(cache?.base?.length){base=cache.base;known=cache.known;plan=cache.plan;source=cache.source;for(let c of base)orig.set(c[0],c[2]);index();$('setup').hidden=true;$('drop').hidden=false}}catch{}
+</script></html>
